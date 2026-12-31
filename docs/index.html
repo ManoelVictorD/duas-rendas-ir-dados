@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<meta name="description" content="Dashboard completo do ajuste anual de quem tem duas rendas: isencao ate R$ 5.000 por fonte, reducao parcial ate R$ 7.350, teto anual de R$ 88.200, KPIs, filtros cruzados, serie mensal, ranking de cenarios e tabela exportavel. Lei 15.270/2025.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Duas Rendas IR em Dados: dashboard do ajuste anual">
+<meta property="og:description" content="Duas rendas de R$ 4.000 somam R$ 96.000 no ano e perdem a reducao no ajuste. Veja KPIs, serie, cenarios e metodologia.">
+<meta property="og:url" content="https://manoelvictord.github.io/duas-rendas-ir-dados/">
+<meta name="twitter:card" content="summary">
+<link rel="canonical" href="https://manoelvictord.github.io/duas-rendas-ir-dados/">
+<title>Duas Rendas IR em Dados: dashboard do ajuste anual</title>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Dataset","name":"Duas Rendas IR em Dados","url":"https://manoelvictord.github.io/duas-rendas-ir-dados/","description":"Dashboard analitico do ajuste anual de quem tem duas rendas, com reducao da Lei 15.270/2025, cenarios, serie mensal e metodologia.","inLanguage":"pt-BR","creator":{"@type":"Person","name":"Manoel Victor Duarte"},"isAccessibleForFree":true}</script>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="pular" href="#conteudo">Pular para o conteudo</a>
+<header class="cabecalho">
+  <div class="cabecalho-dentro">
+    <p class="chapeu">Mesa do contador · Lei 15.270/2025 · ajuste anual de 2027</p>
+    <h1>Duas rendas, um ajuste</h1>
+    <p class="linha-fina">A isencao ate <strong>R$ 5.000</strong> por fonte e a reducao parcial ate
+    <strong>R$ 7.350</strong> valem na retencao mensal de cada fonte. No ajuste anual soma tudo:
+    reducao cheia ate <strong>R$ 60.000</strong> por ano, parcial ate <strong>R$ 88.200</strong> e
+    nenhuma acima disso. Duas rendas de R$ 4.000 somam R$ 96.000 no ano e perdem a reducao.
+    Fonte: Lei 15.270/2025 e orientacao da Receita Federal, conferidos em 31/12/2026.</p>
+  </div>
+</header>
+<main id="conteudo">
+  <section class="filtros" aria-labelledby="titulo-filtros">
+    <h2 id="titulo-filtros">Filtros que cruzam o painel</h2>
+    <div class="grade-filtros">
+      <label>Renda A mensal (R$) <input id="renda-a" type="number" min="0" max="30000" step="100" value="4000"></label>
+      <label>Renda B mensal (R$) <input id="renda-b" type="number" min="0" max="30000" step="100" value="4000"></label>
+      <label>Meses recebidos <input id="meses" type="number" min="1" max="12" step="1" value="12"></label>
+      <label>Faixa do cenario
+        <select id="filtro-faixa">
+          <option value="">Todas as faixas</option>
+          <option value="cheia">Reducao cheia</option>
+          <option value="parcial">Reducao parcial</option>
+          <option value="sem">Sem reducao</option>
+        </select>
+      </label>
+      <label>Buscar cenario <input id="busca" type="search" placeholder="Ex.: 4000"></label>
+    </div>
+    <p id="estado" class="carregando" role="status" aria-live="polite" aria-busy="true">Carregando demonstração do painel de duas rendas...</p>
+  </section>
+
+  <nav class="abas" aria-label="Visoes do dashboard">
+    <button type="button" class="aba ativa" data-aba="geral">Visao geral</button>
+    <button type="button" class="aba" data-aba="mensal">Serie mensal</button>
+    <button type="button" class="aba" data-aba="cenarios">Cenarios e ranking</button>
+    <button type="button" class="aba" data-aba="metodologia">Metodologia e fontes</button>
+  </nav>
+
+  <section class="visao" id="visao-geral" aria-labelledby="titulo-kpis">
+    <h2 id="titulo-kpis">KPIs do seu caso</h2>
+    <div class="kpis" id="kpis"></div>
+    <h2>Distribuicao dos cenarios por faixa</h2>
+    <div id="distribuicao" class="distribuicao" aria-label="Distribuicao de cenarios por faixa de reducao"></div>
+    <p class="nota">Grade de cenarios de demonstracao rotulada: rendas mensais de R$ 2.000 a
+    R$ 8.000 em cada fonte, calculadas pela formula da Lei 15.270/2025. Nenhum dado pessoal
+    entra no painel: tudo e calculado no seu navegador.</p>
+  </section>
+
+  <section class="visao" id="visao-mensal" hidden aria-labelledby="titulo-serie">
+    <h2 id="titulo-serie">Acumulado mes a mes contra os tetos</h2>
+    <div id="serie" class="serie" aria-label="Serie mensal acumulada"></div>
+    <p class="nota">Clique em um mes para detalhar. Linhas de referencia: R$ 60.000
+    (reducao cheia) e R$ 88.200 (fim da reducao parcial).</p>
+  </section>
+
+  <section class="visao" id="visao-cenarios" hidden aria-labelledby="titulo-ranking">
+    <h2 id="titulo-ranking">Ranking de cenarios</h2>
+    <div class="acoes">
+      <button type="button" id="exportar-csv">Exportar tabela em CSV</button>
+    </div>
+    <div class="tabela-caixa" tabindex="0" role="region" aria-label="Tabela de cenarios rolavel horizontalmente">
+      <table>
+        <caption>Cenarios de duas rendas ordenaveis: clique no cabecalho para ordenar, clique na linha para detalhar.</caption>
+        <thead><tr>
+          <th scope="col"><button type="button" class="ordenar" data-coluna="a">Renda A</button></th>
+          <th scope="col"><button type="button" class="ordenar" data-coluna="b">Renda B</button></th>
+          <th scope="col"><button type="button" class="ordenar" data-coluna="anual">Anual</button></th>
+          <th scope="col"><button type="button" class="ordenar" data-coluna="reducao">Reducao anual</button></th>
+          <th scope="col">Faixa</th>
+        </tr></thead>
+        <tbody id="corpo-tabela"></tbody>
+      </table>
+    </div>
+    <p id="vazio" hidden>Nenhum cenario da demonstração passa nesse filtro. Afrouxe a faixa ou a busca.</p>
+  </section>
+
+  <section class="visao" id="visao-metodologia" hidden aria-labelledby="titulo-metodologia">
+    <h2 id="titulo-metodologia">Metodologia, qualidade e frescor</h2>
+    <ul>
+      <li>Reducao anual: ate R$ 60.000, ate R$ 2.694,15; de R$ 60.000,01 a R$ 88.200,
+      R$ 8.429,73 menos 0,095575 vezes a renda anual; acima de R$ 88.200, zero.</li>
+      <li>Retencao mensal por fonte: zero ate R$ 5.000, reducao parcial ate R$ 7.350.</li>
+      <li>Recorte declarado: simulacao educativa da reducao, sem tabela progressiva
+      completa, sem deducoes e sem rendimentos especiais. Nao e declaracao.</li>
+      <li>Qualidade: formula testada contra o exemplo de duas rendas de R$ 4.000
+      (R$ 96.000 anuais, reducao zero) e nas fronteiras de R$ 60.000 e R$ 88.200.</li>
+      <li>Frescor: fatos conferidos em 31/12/2026, validade ate 31/03/2027, com
+      gate que falha ao vencer. Fontes: Lei 15.270/2025 e Receita Federal.</li>
+    </ul>
+  </section>
+
+  <section id="detalhe" class="detalhe" hidden aria-live="polite" aria-label="Detalhe selecionado"></section>
+</main>
+<footer class="rodape">
+  <p>Duas Rendas IR em Dados, codigo aberto MIT. Simulacao educativa: nao substitui
+  contador nem a declaracao oficial. Fonte e data em cada fato, recorte declarado.</p>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>
