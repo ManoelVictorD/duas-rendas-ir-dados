@@ -49,3 +49,45 @@ button:disabled{opacity:.55;cursor:not-allowed}
 body{overflow-wrap:anywhere}
 main{min-width:0}
 .tabela-caixa{overflow-x:auto;max-width:100%;min-width:0;}
+
+/* Cores forcadas (ESP-16): o painel de duas rendas nao pode depender do
+   petroleo, do laranja ou do vermelho proprios para dizer faixa, aba
+   ativa ou erro. Tudo volta para cores do sistema, com borda e texto
+   carregando o significado quando a cor some. */
+@media (forced-colors: active) {
+  body, .cabecalho, .filtros, .visao, .detalhe, .kpi, table {
+    background: Canvas; color: CanvasText;
+  }
+  .chapeu, .kpi-valor, .ordenar { color: CanvasText; }
+  .filtros, .visao, .detalhe, .kpi, th, td, input, select {
+    border: 1px solid CanvasText;
+  }
+  .detalhe { border-left: .5rem solid Highlight; }
+  .kpi { border-top: .45rem solid Highlight; }
+  input, select { background: Field; color: FieldText; }
+  button { background: ButtonFace; color: ButtonText; border: 1px solid ButtonText; }
+  button:disabled { color: GrayText; border-color: GrayText; }
+  .aba { background: ButtonFace; color: ButtonText; }
+  .aba.ativa {
+    background: Highlight; color: HighlightText;
+    outline: 2px solid Highlight; outline-offset: 1px;
+  }
+  :focus-visible { outline: 3px solid Highlight; outline-offset: 2px; }
+  .pular { background: Canvas; color: LinkText; border: 1px solid LinkText; }
+  a { color: LinkText; }
+  /* Barras de distribuicao e meses da serie: a faixa continua legivel
+     sem cor, pela borda de cada variante e pelo rotulo em texto. */
+  .barra, .mes {
+    background: Highlight; color: HighlightText;
+    border: 1px solid CanvasText; forced-color-adjust: none;
+  }
+  .barra-parcial, .mes-parcial {
+    background: Canvas; color: CanvasText; border: 2px dashed CanvasText;
+  }
+  .barra-sem, .mes-estouro {
+    background: Canvas; color: CanvasText; border: 3px double CanvasText;
+  }
+  .serie { border-bottom: 2px solid CanvasText; }
+  #estado.erro { color: CanvasText; border-left: .35rem solid Highlight; padding-left: .6rem; }
+  tbody tr:hover { outline: 1px solid Highlight; }
+}

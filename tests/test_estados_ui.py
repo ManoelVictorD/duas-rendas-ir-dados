@@ -49,3 +49,17 @@ def test_dados_extremos_sem_quebrar_layout():
     assert "min-width:0" in CSS
     assert "prefers-reduced-motion" in CSS
     assert 'aria-live="polite"' in HTML
+
+
+def test_cores_forcadas_esp16():
+    assert "@media (forced-colors: active)" in CSS
+    bloco = CSS.split("@media (forced-colors: active)", 1)[1]
+    for cor in ("Canvas", "CanvasText", "Highlight", "HighlightText",
+                "ButtonText", "ButtonFace", "FieldText", "GrayText",
+                "LinkText"):
+        assert cor in bloco, cor
+    # Faixa e aba ativa nao dependem so da cor propria.
+    assert ".aba.ativa" in bloco
+    assert ".barra-parcial" in bloco and "dashed" in bloco
+    assert ".barra-sem" in bloco and "double" in bloco
+    assert ":focus-visible" in bloco
