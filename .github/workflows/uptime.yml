@@ -13,4 +13,4 @@ jobs:
       - name: Painel responde 200 com o título esperado
         run: |
           corpo=$(curl -fsSL --max-time 30 https://manoelvictord.github.io/duas-rendas-ir-dados/)
-          echo "$corpo" | grep -q "Tempestade de Dezembro em Dados"
+          echo "$corpo" | grep -q "Duas Rendas IR em Dados"
