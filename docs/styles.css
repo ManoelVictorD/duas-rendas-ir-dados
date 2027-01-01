@@ -62,8 +62,8 @@ main{min-width:0}
   .filtros, .visao, .detalhe, .kpi, th, td, input, select {
     border: 1px solid CanvasText;
   }
-  .detalhe { border-left: .5rem solid Highlight; }
-  .kpi { border-top: .45rem solid Highlight; }
+  .detalhe { border-left: thick solid Highlight; }
+  .kpi { border-top: thick solid Highlight; }
   input, select { background: Field; color: FieldText; }
   button { background: ButtonFace; color: ButtonText; border: 1px solid ButtonText; }
   button:disabled { color: GrayText; border-color: GrayText; }
@@ -87,7 +87,7 @@ main{min-width:0}
   .barra-sem, .mes-estouro {
     background: Canvas; color: CanvasText; border: 3px double CanvasText;
   }
-  .serie { border-bottom: 2px solid CanvasText; }
-  #estado.erro { color: CanvasText; border-left: .35rem solid Highlight; padding-left: .6rem; }
+  .serie { border-bottom: medium solid CanvasText; }
+  #estado.erro { color: CanvasText; border-left: medium solid Highlight; padding-inline-start: .6rem; }
   tbody tr:hover { outline: 1px solid Highlight; }
 }
